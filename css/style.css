@@ -1,0 +1,136 @@
+/* ===== DAROU SALAM BUSINESS : styles ===== */
+:root {
+  --nuit: #08162b;
+  --nuit-2: #0f2442;
+  --cyan: #12b8ff;
+  --or: #c9a24b;
+  --fond: #f4f6f9;
+  --texte: #14202f;
+  --gris: #5b6776;
+  --bord: #dde3ea;
+  --bs-body-font-family: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --bs-body-color: var(--texte);
+  --bs-body-bg: var(--fond);
+  --bs-link-color: #0a6fb8;
+}
+h1, h2, h3, h4, .navbar-brand, .prix { font-family: 'Sora', 'DM Sans', system-ui, sans-serif; }
+h1, h2, h3 { letter-spacing: -.02em; }
+a:focus-visible, button:focus-visible, .form-control:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
+
+/* ----- Boutons ----- */
+.btn-marque { background: var(--cyan); color: var(--nuit); font-weight: 700; border: 0; }
+.btn-marque:hover { background: #4cccff; color: var(--nuit); }
+.btn-or { background: var(--or); color: var(--nuit); font-weight: 700; border: 0; }
+.btn-or:hover { background: #dbb55f; color: var(--nuit); }
+
+/* ----- Barre de navigation ----- */
+.site-nav { background: var(--nuit); }
+.site-nav .navbar-brand { color: #fff; font-weight: 800; font-size: 1.05rem; letter-spacing: .02em; }
+.site-nav .navbar-brand span { color: var(--or); }
+.site-nav .nav-link { color: rgba(255,255,255,.78); font-weight: 500; }
+.site-nav .nav-link:hover, .site-nav .nav-link.actif { color: #fff; }
+.site-nav .nav-link.actif { box-shadow: inset 0 -2px 0 var(--cyan); }
+.badge-panier { background: var(--or); color: var(--nuit); font-weight: 700; }
+.navbar-toggler { border-color: rgba(255,255,255,.4); }
+.navbar-toggler-icon { filter: invert(1); }
+
+/* ----- Hero : diaporama d'arrière-plan en CSS pur ----- */
+.hero { position: relative; min-height: 78vh; display: flex; align-items: center; color: #fff; overflow: hidden; background: var(--nuit); }
+.hero-fond { position: absolute; inset: 0; }
+.hero-fond .slide { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0; animation: fondu 18s infinite; }
+.hero-fond .s1 { background-image: url('../images/hero-1.jpg'); background-position: center 38%; animation-delay: 0s; }
+.hero-fond .s2 { background-image: url('../images/hero-2.jpg'); animation-delay: 6s; }
+.hero-fond .s3 { background-image: url('../images/hero-3.jpg'); animation-delay: 12s; filter: invert(1) brightness(.85); } /* fond blanc -> sombre pour garder le texte lisible */
+@keyframes fondu { 0% { opacity: 0; } 6% { opacity: 1; } 33% { opacity: 1; } 39% { opacity: 0; } 100% { opacity: 0; } }
+.hero::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(8,22,43,.93) 0%, rgba(8,22,43,.72) 48%, rgba(8,22,43,.3) 100%); }
+.hero-contenu { position: relative; z-index: 2; padding-block: 4rem; }
+.hero h1 { font-size: clamp(2.2rem, 5.4vw, 4.2rem); font-weight: 800; line-height: 1.05; max-width: 13ch; }
+.hero .lead { max-width: 46ch; color: rgba(255,255,255,.85); }
+.hero-infos { color: rgba(255,255,255,.78); font-size: .95rem; }
+.hero-infos i { color: var(--cyan); }
+@media (prefers-reduced-motion: reduce) {
+  .hero-fond .slide { animation: none; }
+  .hero-fond .s1 { opacity: 1; }
+}
+
+/* ----- Catégories ----- */
+.carte-categorie { display: flex; align-items: center; gap: 1rem; padding: 1.25rem 1.4rem; background: #fff; border: 1px solid var(--bord); border-radius: 10px; color: var(--texte); text-decoration: none; transition: border-color .2s; }
+.carte-categorie:hover { border-color: var(--cyan); color: var(--texte); }
+.carte-categorie .ico { width: 54px; height: 54px; border-radius: 12px; display: grid; place-items: center; background: var(--nuit); color: var(--cyan); font-size: 1.6rem; flex: none; }
+.carte-categorie:nth-child(3) .ico, .col-lg-4:nth-child(3) .carte-categorie .ico { color: var(--or); }
+.carte-categorie strong { font-family: 'Sora', sans-serif; display: block; }
+.carte-categorie small { color: var(--gris); }
+
+/* ----- Cartes produits ----- */
+.carte-produit { background: #fff; border: 1px solid var(--bord); border-radius: 10px; overflow: hidden; height: 100%; display: flex; flex-direction: column; }
+.carte-produit .visuel { display: block; aspect-ratio: 4 / 3; background: #e9eef4; }
+.carte-produit .visuel img, .visuel-vide { width: 100%; height: 100%; object-fit: cover; }
+.visuel-vide { display: grid; place-items: center; background: linear-gradient(135deg, var(--nuit-2), var(--nuit)); color: var(--cyan); font-size: 3.2rem; aspect-ratio: 4 / 3; }
+.carte-produit .corps { padding: 1rem 1.1rem 1.2rem; display: flex; flex-direction: column; gap: .35rem; flex: 1; }
+.carte-produit .cat { color: var(--gris); font-size: .82rem; }
+.carte-produit h3 { font-size: 1rem; margin: 0; line-height: 1.3; }
+.carte-produit h3 a { color: var(--texte); text-decoration: none; }
+.carte-produit h3 a:hover { color: #0a6fb8; }
+.prix { font-weight: 700; font-size: 1.1rem; color: var(--nuit); }
+.carte-produit form { margin-top: auto; padding-top: .6rem; }
+.stock-bas { color: #b45309; font-size: .82rem; font-weight: 500; }
+.rupture { color: #b91c1c; font-size: .82rem; font-weight: 600; }
+
+/* ----- Titres de section ----- */
+.titre-section { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 700; margin-bottom: .4rem; }
+.sous-titre { color: var(--gris); margin-bottom: 1.8rem; }
+.section { padding-block: 3.5rem; }
+.section-sombre { background: var(--nuit); color: #fff; }
+.section-sombre .sous-titre { color: rgba(255,255,255,.7); }
+
+/* ----- Atouts ----- */
+.atout { display: flex; gap: .9rem; }
+.atout i { font-size: 1.6rem; color: var(--or); flex: none; }
+.atout h3 { font-size: 1.05rem; margin-bottom: .2rem; }
+.atout p { margin: 0; color: rgba(255,255,255,.72); }
+
+/* ----- Pages internes ----- */
+.entete-page { background: var(--nuit); color: #fff; padding: 2.2rem 0; }
+.entete-page h1 { font-size: 1.9rem; font-weight: 700; margin: 0; }
+.entete-page p { margin: .3rem 0 0; color: rgba(255,255,255,.72); }
+.panneau { background: #fff; border: 1px solid var(--bord); border-radius: 10px; padding: 1.4rem; }
+.fiche-image { border-radius: 10px; overflow: hidden; border: 1px solid var(--bord); background: #fff; }
+.fiche-image img, .fiche-image .visuel-vide { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
+.qte { max-width: 120px; }
+.ligne-panier { display: grid; grid-template-columns: 84px 1fr auto; gap: 1rem; align-items: center; padding: 1rem 0; border-bottom: 1px solid var(--bord); }
+.ligne-panier:last-child { border-bottom: 0; }
+.ligne-panier .vignette { width: 84px; height: 84px; border-radius: 8px; overflow: hidden; }
+.ligne-panier .vignette img, .ligne-panier .vignette .visuel-vide { width: 100%; height: 100%; font-size: 1.8rem; object-fit: cover; }
+@media (max-width: 575px) { .ligne-panier { grid-template-columns: 64px 1fr; } .ligne-panier .vignette { width: 64px; height: 64px; } .ligne-panier .actions { grid-column: 1 / -1; } }
+
+/* ----- Pied de page ----- */
+.site-footer { background: var(--nuit); color: rgba(255,255,255,.75); padding: 3rem 0 1.5rem; }
+.site-footer h2 { font-size: 1rem; color: #fff; }
+.site-footer a { color: rgba(255,255,255,.75); text-decoration: none; }
+.site-footer a:hover { color: #fff; }
+.site-footer i { color: var(--cyan); margin-right: .4rem; }
+.site-footer .copy { border-top: 1px solid rgba(255,255,255,.12); margin-top: 2rem; padding-top: 1rem; font-size: .88rem; }
+
+/* Bouton WhatsApp flottant */
+.btn-wa-flottant { position: fixed; right: 18px; bottom: 18px; z-index: 50; width: 54px; height: 54px; border-radius: 50%; background: #25d366; color: #fff; display: grid; place-items: center; font-size: 1.6rem; box-shadow: 0 4px 14px rgba(0,0,0,.25); text-decoration: none; }
+.btn-wa-flottant:hover { color: #fff; background: #1fb558; }
+
+/* ----- Admin ----- */
+.admin-layout { display: grid; grid-template-columns: 230px 1fr; min-height: 100vh; }
+.admin-menu { background: var(--nuit); color: #fff; padding: 1.4rem 1rem; }
+.admin-menu .marque { font-family: 'Sora', sans-serif; font-weight: 800; margin-bottom: 1.4rem; display: block; color: #fff; text-decoration: none; }
+.admin-menu a.lien { display: flex; gap: .6rem; align-items: center; padding: .6rem .8rem; border-radius: 8px; color: rgba(255,255,255,.78); text-decoration: none; margin-bottom: .2rem; }
+.admin-menu a.lien:hover, .admin-menu a.lien.actif { background: rgba(255,255,255,.1); color: #fff; }
+.admin-contenu { padding: 1.8rem; min-width: 0; }
+.stat { background: #fff; border: 1px solid var(--bord); border-radius: 10px; padding: 1.1rem 1.2rem; }
+.stat .n { font-family: 'Sora', sans-serif; font-size: 1.7rem; font-weight: 700; }
+.stat .l { color: var(--gris); font-size: .9rem; }
+.miniature { width: 48px; height: 48px; border-radius: 6px; object-fit: cover; }
+.miniature.visuel-vide { font-size: 1.2rem; aspect-ratio: 1; }
+@media (max-width: 860px) { .admin-layout { grid-template-columns: 1fr; } .admin-menu { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; } .admin-menu .marque { width: 100%; margin-bottom: .4rem; } }
+
+/* ----- Messages courts (ajout au panier, erreurs) ----- */
+.toast-zone { position: fixed; left: 50%; transform: translateX(-50%); bottom: 22px; z-index: 100; display: grid; gap: .5rem; width: min(92vw, 420px); }
+.toast-msg { background: var(--nuit); color: #fff; padding: .75rem 1rem; border-radius: 10px; border-left: 4px solid var(--cyan); box-shadow: 0 6px 20px rgba(0,0,0,.25); }
+.toast-msg.erreur { border-left-color: #ef4444; }
+.carte-produit .btn { margin-top: auto; }
